@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+import sys
 import svg
 
 
@@ -21,7 +22,7 @@ def get_svg() -> svg.SVG:
 
 
 def __main__():
-    with open("test_1/out.svg", "w") as file:
+    with open(sys.argv[1], "w") as file:
         file.write(str(get_svg()))
 
 
