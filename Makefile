@@ -1,7 +1,10 @@
-all: test_1/out.svg	test_2/out.svg
+all: out/test_1.svg	out/test_2.svg out/test_3.svg
 
-test_1/out.svg: test_1/gen.py
-	python3 test_1/gen.py test_1/out.svg
-	
-test_2/out.svg: test_2/gen.py
-	python3 test_2/gen.py test_2/out.svg
+clean:
+	rm -rf out
+
+out:
+	mkdir -p $@
+
+out/%.svg: src/%/gen.py out
+	python3 $< $@
